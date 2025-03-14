@@ -1,0 +1,14 @@
+enum Colors {
+    white = '#FFFFFF',
+    black = '#000000',
+    blackT70 = 'rgba(0,0,0,0.7)',
+    blackT50 = 'rgba(0,0,0,0.5)',
+    blackT30 = 'rgba(0,0,0,0.3)',
+    blackT04 = 'rgba(0, 0, 0, 0.04)',
+    blackT05 = 'rgba(0,0,0,0.05)',
+    blackT10 = 'rgba(0,0,0,0.1)',
+    green = 'rgba(51,171,123,1)',
+    orange = 'rgba(207,67,50,1)'
+  }
+  
+  export default Colors;
