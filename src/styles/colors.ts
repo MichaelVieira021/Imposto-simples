@@ -7,6 +7,8 @@ enum Colors {
     blackT04 = 'rgba(0, 0, 0, 0.04)',
     blackT05 = 'rgba(0,0,0,0.05)',
     blackT10 = 'rgba(0,0,0,0.1)',
+    lightGray = 'rgba(246,248,251,1)',
+    gray = 'rgba(132,147,172,1)',
     green = 'rgba(51,171,123,1)',
     orange = 'rgba(207,67,50,1)'
   }

@@ -8,13 +8,14 @@ interface IProps {
     size?: Size;
     label: string;
     style?: StyleProp<ViewStyle>;
+    onPress: () => void;
 }
 
 
-const Button: FC<IProps> = ({size = '100%', label, style}) => {
+const Button: FC<IProps> = ({size = '100%', label, style, onPress}) => {
 
     return (
-        <TouchableOpacity style={[styles.container, {width: size}, style]}>
+        <TouchableOpacity style={[styles.container, {width: size}, style]} onPress={onPress}>
             <View style={styles.button}>
                 <Text style={styles.label}>{label}</Text>
             </View>

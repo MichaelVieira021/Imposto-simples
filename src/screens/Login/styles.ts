@@ -5,11 +5,11 @@ import Colors from "../../styles/colors";
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         paddingVertical: Spaces[40],
         paddingHorizontal: Spaces[30],
         backgroundColor: Colors.white,
-        // justifyContent: 'center',
+        justifyContent: 'center',
         gap:30
     },
     containerLogo: {
@@ -30,7 +30,11 @@ const styles = StyleSheet.create({
     },
     containerRegister: {
         flexDirection: 'row',
+        alignItems: 'center',
         gap: 5
+    },
+    containerLinkRegister: {
+        padding: 10,
     },
     textRegisterd: {
         ...typescale.font.regular14,
