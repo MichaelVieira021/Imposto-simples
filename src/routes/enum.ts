@@ -1,5 +1,8 @@
 enum Route {
-    Login = 'Login'
+    Login = 'Login',
+    RegisterName = 'RegisterName',
+    RegisterEmail = 'RegisterEmail',
+    RegisterPassword = 'RegisterPassword'
 }
 
 export default Route;
