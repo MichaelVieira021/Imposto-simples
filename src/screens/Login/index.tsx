@@ -1,12 +1,13 @@
-import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import styles from "./styles";
 import FormInput from "../../components/FormInput";
 import CheckBox from "../../components/CheckBox";
 import { useState } from "react";
 import Button from "../../components/Button";
-import Colors from "../../styles/colors";
 import Route from "../../routes/enum";
 import { useNavigation } from "@react-navigation/native";
+import Logo from "../../assets/icons/light-logo.svg"
+import Header from "../Register/components/Header";
 
 const Login = () => {
     const [isActivedCheckBox, setIsActivedCheckBox] = useState<boolean>(false);
@@ -19,30 +20,31 @@ const Login = () => {
     const handlerNavigationRegister = () => navigation.navigate(Route.RegisterName)
 
     return (
+        <>
+        <Header/>
         <ScrollView contentContainerStyle={styles.container} bounces>
-            <View style={styles.containerLogo}>
-                <Image source={require('../../assets/icons/logo.png')}/>
+            <View style={styles.containerHeader}>
+            <Logo width={120}/>
+            <Text style={styles.text}>ENTRAR</Text>
             </View>
-
-            <Text style={styles.text}>Seja Bem Vindo!</Text>
 
             <View style={styles.containerForm}>
                 <FormInput 
                     title="E-mail:"
                     type="email"
                     placeholder="Digite seu e-mail"
-                />
+                    />
                 <FormInput 
                     title="Senha:"
                     type="password"
                     placeholder="Digite sua senha"
-                />
+                    />
                 <View style={styles.containerCheckBox}>
                     <CheckBox 
                         label="Manter Conectado"
                         isActived={isActivedCheckBox}
                         onToggleActive={handlerCheckBox}
-                    />
+                        />
                     <Pressable>
                         <Text style={styles.textForgotYourPassword}>Esqueceu sua senha?</Text>
                     </Pressable>
@@ -59,14 +61,8 @@ const Login = () => {
                 </View>
             </View>
 
-            <View style={styles.containerBar}>
-                <View style={styles.bar}/>
-                <Text style={styles.textBar}>OU</Text>
-                <View style={styles.bar}/>
-            </View>
-
-            <Button label="Entrar com Google +" style={{ backgroundColor: Colors.orange}} onPress={() => console.log('teste')}/>
         </ScrollView>
+        </>
     )
 }
 

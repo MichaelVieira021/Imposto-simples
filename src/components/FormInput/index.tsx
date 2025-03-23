@@ -17,7 +17,7 @@ const FormInput: FC<IFormInputProps> = ({title, type, ...textInputProps}) => {
             <TextInput
                 style={styles.input}
                 {...textInputProps}
-                placeholderTextColor={Colors.blackT50}
+                placeholderTextColor={Colors.blackT30}
             />
         </View>
     );

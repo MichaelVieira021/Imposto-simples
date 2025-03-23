@@ -12,6 +12,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap:30
     },
+    containerHeader: {
+        alignItems: 'center'
+    },
     containerLogo: {
         alignItems: 'center'
     },
@@ -25,8 +28,8 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     text: {
-        ...typescale.font.regular32,
-        color: Colors.black
+        ...typescale.font.bold32,
+        color: Colors.blackT70
     },
     containerRegister: {
         flexDirection: 'row',
@@ -46,9 +49,10 @@ const styles = StyleSheet.create({
     },
     bar: {
         flex: 1,
-        backgroundColor: Colors.blackT50,
-        height: 0.5,
-        width: '100%',
+        backgroundColor: Colors.green,
+        height: 2.5,
+        marginTop: Spaces[5],
+        width: '60%',
     },
     containerBar: {
         alignItems: 'center',
