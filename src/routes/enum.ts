@@ -3,7 +3,8 @@ enum Route {
     RegisterName = 'RegisterName',
     RegisterEmail = 'RegisterEmail',
     RegisterPassword = 'RegisterPassword',
-    RegisterCompleted = 'RegisterCompleted'
+    RegisterCompleted = 'RegisterCompleted',
+    Initial = 'Initial'
 }
 
 export default Route;

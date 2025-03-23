@@ -12,6 +12,13 @@ import Check from "../../../assets/icons/check.svg"
 const RegisterCompleted = () => {
     const navigation = useNavigation();
 
+    const handlerNavigation = () => {
+        navigation.reset({
+            routes: [{ name: Route.Initial }, { name: Route.Login }],
+            index: 1
+        })
+    }
+
     return (
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody1}>
@@ -22,7 +29,7 @@ const RegisterCompleted = () => {
                     </View>
                 </View>
                 <View style={styles.containerNext}>
-                    <Button label="Ok" onPress={() => navigation.navigate(Route.Login)}/>
+                    <Button label="Ok" onPress={handlerNavigation}/>
                 </View>
             </ScrollView>
     )
