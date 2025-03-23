@@ -12,8 +12,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: Colors.green,
         borderRadius: 5,
-        height: 45,
-        padding: 15
+        padding: 15,
+        ...typescale.font.regular16,
+        color: Colors.black
     },
     title: {
         ...typescale.font.bold16,

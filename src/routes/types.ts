@@ -8,7 +8,8 @@ export type AppStackParamAuthList = {
     [Route.RegisterName]: undefined,
     [Route.RegisterEmail]: undefined,
     [Route.RegisterPassword]: undefined,
-    [Route.RegisterCompleted]: undefined
+    [Route.RegisterCompleted]: undefined,
+    [Route.Initial]: undefined
 
 }
 

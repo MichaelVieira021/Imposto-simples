@@ -7,7 +7,7 @@ const App = () => {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle="light-content" />
         <Routes />
       </SafeAreaView>
     </SafeAreaProvider>

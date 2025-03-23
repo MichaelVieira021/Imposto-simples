@@ -10,6 +10,8 @@ enum Colors {
     lightGray = 'rgba(246,248,251,1)',
     gray = 'rgba(132,147,172,1)',
     green = 'rgba(51,171,123,1)',
+    darkGreen = 'rgba(21,69,50,1)',
+    blue = 'rgba(15,119,240,1)',
     orange = 'rgba(207,67,50,1)'
   }
   
