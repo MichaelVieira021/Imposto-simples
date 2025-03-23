@@ -27,10 +27,22 @@ const Login = () => {
             <Text style={styles.text}>Seja Bem Vindo!</Text>
 
             <View style={styles.containerForm}>
-                <FormInput title="Name:" type="email"/>
-                <FormInput title="Senha:" type="password"/>
+                <FormInput 
+                    title="E-mail:"
+                    type="email"
+                    placeholder="Digite seu e-mail"
+                />
+                <FormInput 
+                    title="Senha:"
+                    type="password"
+                    placeholder="Digite sua senha"
+                />
                 <View style={styles.containerCheckBox}>
-                    <CheckBox label="Manter Conectado" isActived={isActivedCheckBox} onToggleActive={handlerCheckBox}/>
+                    <CheckBox 
+                        label="Manter Conectado"
+                        isActived={isActivedCheckBox}
+                        onToggleActive={handlerCheckBox}
+                    />
                     <Pressable>
                         <Text style={styles.textForgotYourPassword}>Esqueceu sua senha?</Text>
                     </Pressable>

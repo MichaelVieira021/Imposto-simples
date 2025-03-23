@@ -17,8 +17,16 @@ const RegisterEmail = () => {
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
                     <Title/>
-                    <FormInput title="E-mail" type="email"/>
-                    <FormInput title="Repita o e-mail" type="email"/>
+                    <FormInput 
+                        title="E-mail"
+                        type="email"
+                        placeholder="Digite seu e-mail"
+                    />
+                    <FormInput 
+                        title="Repita o e-mail"
+                        type="email"
+                        placeholder="Confirme seu e-mail"
+                    />
                 </View>
                 <View style={styles.containerNext}>
                     <ProgressBar total={3} actual={2}/>

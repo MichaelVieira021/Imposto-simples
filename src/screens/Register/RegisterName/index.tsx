@@ -17,7 +17,11 @@ const RegisterName = () => {
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
                     <Title/>
-                    <FormInput title="Nome" type="email"/>
+                    <FormInput 
+                        title="Nome"
+                        type="email"
+                        placeholder="Digite seu nome"
+                    />
                 </View>
                 <View style={styles.containerNext}>
                     <ProgressBar total={3} actual={1}/>

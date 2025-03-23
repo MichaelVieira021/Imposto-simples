@@ -14,8 +14,16 @@ const RegisterPassword = () => {
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
                     <Title/>
-                    <FormInput title="Senha" type="password"/>
-                    <FormInput title="Repita a senha" type="password"/>
+                    <FormInput 
+                        title="Senha" 
+                        type="password"
+                        placeholder="Digite sua senha"
+                    />
+                    <FormInput 
+                        title="Repita a senha" 
+                        type="password"
+                        placeholder="Confirme sua senha"
+                    />
                 </View>
                 <View style={styles.containerNext}>
                     <ProgressBar total={3} actual={3}/>
