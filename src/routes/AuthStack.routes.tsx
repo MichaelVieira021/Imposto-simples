@@ -5,6 +5,7 @@ import { AppStackParamAuthList } from './types';
 import RegisterName from '../screens/Register/RegisterName';
 import RegisterPassword from '../screens/Register/RegisterPassword';
 import RegisterEmail from '../screens/Register/RegisterEmail';
+import RegisterCompleted from '../screens/Register/RegisterCompleted';
 
 const Stack = createNativeStackNavigator<AppStackParamAuthList>();
 
@@ -20,6 +21,7 @@ const AuthStack = () => {
       <Stack.Screen name={Route.RegisterName} component={RegisterName} />
       <Stack.Screen name={Route.RegisterEmail} component={RegisterEmail} />
       <Stack.Screen name={Route.RegisterPassword} component={RegisterPassword} />
+      <Stack.Screen name={Route.RegisterCompleted} component={RegisterCompleted} />
     </Stack.Navigator>
   );
 }
