@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
-import typescale from "../../../styles/typescale";
-import { Spaces } from "../../../styles/spacings";
-import Colors from "../../../styles/colors";
-import Title from "../components/Title";
+import typescale from "../../styles/typescale";
+import { Spaces } from "../../styles/spacings";
+import Colors from "../../styles/colors";
+import Title from "../../components/Title";
 
 const styles = StyleSheet.create({
     container: {
@@ -14,29 +14,36 @@ const styles = StyleSheet.create({
         gap:30
     },
     containerBody: {
-        gap: Spaces[20],
-        alignItems: 'center',
-        justifyContent: 'center',
+        // gap: Spaces[20],
+        // alignItems: 'center',
+        // justifyContent: 'center',
     },
     containerBody1: {
         flex: 1,
-        gap: Spaces[40],
+        gap: Spaces[20],
         alignItems: 'center',
         justifyContent: 'center',
     },
     subTitle: {
         ...typescale.font.regular20,
-        color: Colors.black
+        color: Colors.black,
+        textAlign: 'center'
     },
     title: {
-        ...typescale.font.bold48,
-        color: Colors.black
+        ...typescale.font.bold32,
+        color: Colors.black,
+        marginTop: Spaces[40]
     },
     containerNext: {
         gap: Spaces[30],
         alignItems: 'center',
         justifyContent: 'flex-end'
-    }
+    },
+    bar: {
+        width: '60%',
+        height: 0.5,
+        backgroundColor: Colors.black,
+    },
 })
 
 export default styles;

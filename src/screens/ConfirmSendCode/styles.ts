@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import typescale from "../../../styles/typescale";
-import { Spaces } from "../../../styles/spacings";
-import Colors from "../../../styles/colors";
+import typescale from "../../styles/typescale";
+import { Spaces } from "../../styles/spacings";
+import Colors from "../../styles/colors";
 
 const styles = StyleSheet.create({
     container: {
@@ -13,11 +13,20 @@ const styles = StyleSheet.create({
         gap:30
     },
     containerBody: {
-        gap: Spaces[40]
+        gap: Spaces[40],
     },
     containerNext: {
         gap: Spaces[30],
         alignItems: 'center'
+    },
+    textInformation: {
+        ...typescale.font.regular16,
+        color: Colors.black,
+        textAlign: 'center'
+    },
+    textEmail: {
+        ...typescale.font.bold20,
+        color: Colors.green
     }
 })
 

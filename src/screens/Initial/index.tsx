@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 const Initial = () => {
     const navigation = useNavigation();
 
-    const handlerNavigation = (rote: Route) => navigation.navigate(rote)
+    const handlerNavigation = (rote: Route, param?: any) => navigation.navigate(rote, param)
 
     return (
         <ScrollView contentContainerStyle={styles.container} bounces>
@@ -41,7 +41,7 @@ const Initial = () => {
                 <Button 
                     label="REGISTRAR" 
                     style={{ backgroundColor: Colors.blue}} 
-                    onPress={() => handlerNavigation(Route.RegisterName)}
+                    onPress={() => handlerNavigation(Route.Name)}
                 />
             </View>
         </ScrollView>

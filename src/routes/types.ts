@@ -3,13 +3,17 @@ import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-naviga
 
 import Route from "./enum"
 
+type flow = 'Register' | 'ResetPassword'
+
 export type AppStackParamAuthList = {
     [Route.Login]: undefined,
-    [Route.RegisterName]: undefined,
-    [Route.RegisterEmail]: undefined,
-    [Route.RegisterPassword]: undefined,
-    [Route.RegisterCompleted]: undefined,
-    [Route.Initial]: undefined
+    [Route.Name]: undefined,
+    [Route.Email]: {flow: flow},
+    [Route.Password]: {flow: flow},
+    [Route.Status]: {flow: flow},
+    [Route.Initial]: undefined,
+    [Route.ConfirmSendCode]: {email: string},
+    [Route.CodeVerify]: undefined
 
 }
 

@@ -1,10 +1,12 @@
 enum Route {
     Login = 'Login',
-    RegisterName = 'RegisterName',
-    RegisterEmail = 'RegisterEmail',
-    RegisterPassword = 'RegisterPassword',
-    RegisterCompleted = 'RegisterCompleted',
-    Initial = 'Initial'
+    Name = 'Name',
+    Email = 'Email',
+    Password = 'Password',
+    Status = 'Status',
+    Initial = 'Initial',
+    ConfirmSendCode = 'ConfirmSendCode',
+    CodeVerify = 'CodeVerify'
 }
 
 export default Route;
