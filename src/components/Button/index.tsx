@@ -1,4 +1,4 @@
-import { StyleProp, Text, TouchableOpacity, View, ViewStyle } from "react-native";
+import { StyleProp, Text, TextStyle, TouchableOpacity, View, ViewStyle } from "react-native";
 import styles from "./styles";
 import { FC } from "react";
 
@@ -9,15 +9,16 @@ interface IProps {
     label: string;
     style?: StyleProp<ViewStyle>;
     onPress: () => void;
+    textColor?: StyleProp<TextStyle>
 }
 
 
-const Button: FC<IProps> = ({size = '100%', label, style, onPress}) => {
+const Button: FC<IProps> = ({size = '100%', label, style, onPress, textColor}) => {
 
     return (
         <TouchableOpacity style={[styles.container, {width: size}, style]} onPress={onPress}>
             <View style={styles.button}>
-                <Text style={styles.label}>{label}</Text>
+                <Text style={[styles.label, textColor]}>{label}</Text>
             </View>
         </TouchableOpacity>
     );

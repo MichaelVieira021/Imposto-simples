@@ -2,12 +2,13 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from '../screens/Login';
 import Route from './enum'
 import { AppStackParamAuthList } from './types';
-import RegisterName from '../screens/Register/RegisterName';
-import RegisterPassword from '../screens/Register/RegisterPassword';
-import RegisterEmail from '../screens/Register/RegisterEmail';
-import RegisterCompleted from '../screens/Register/RegisterCompleted';
+import Name from '../screens/Name';
+import Email from '../screens/Email';
 import Initial from '../screens/Initial';
-import { Animated } from 'react-native';
+import Status from '../screens/Status';
+import Password from '../screens/Password';
+import ConfirmSendCode from '../screens/ConfirmSendCode';
+import CodeVerify from '../screens/CodeVerify';
 
 const Stack = createNativeStackNavigator<AppStackParamAuthList>();
 
@@ -21,11 +22,13 @@ const AuthStack = () => {
         }}
     >
       <Stack.Screen name={Route.Login} component={Login} />
-      <Stack.Screen name={Route.RegisterName} component={RegisterName} />
-      <Stack.Screen name={Route.RegisterEmail} component={RegisterEmail} />
-      <Stack.Screen name={Route.RegisterPassword} component={RegisterPassword} />
-      <Stack.Screen name={Route.RegisterCompleted} component={RegisterCompleted} />
+      <Stack.Screen name={Route.Name} component={Name} />
+      <Stack.Screen name={Route.Email} component={Email} />
+      <Stack.Screen name={Route.Password} component={Password} />
+      <Stack.Screen name={Route.Status} component={Status} />
       <Stack.Screen name={Route.Initial} component={Initial} />
+      <Stack.Screen name={Route.ConfirmSendCode} component={ConfirmSendCode} />
+      <Stack.Screen name={Route.CodeVerify} component={CodeVerify} />
     </Stack.Navigator>
   );
 }

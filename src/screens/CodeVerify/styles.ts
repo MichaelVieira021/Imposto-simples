@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import typescale from "../../../styles/typescale";
-import { Spaces } from "../../../styles/spacings";
-import Colors from "../../../styles/colors";
+import typescale from "../../styles/typescale";
+import { Spaces } from "../../styles/spacings";
+import Colors from "../../styles/colors";
 
 const styles = StyleSheet.create({
     container: {

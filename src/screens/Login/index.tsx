@@ -5,9 +5,10 @@ import CheckBox from "../../components/CheckBox";
 import { useState } from "react";
 import Button from "../../components/Button";
 import Route from "../../routes/enum";
-import { useNavigation } from "@react-navigation/native";
+import { NavigatorScreenParams, useNavigation } from "@react-navigation/native";
 import Logo from "../../assets/icons/light-logo.svg"
-import Header from "../Register/components/Header";
+import Header from "../../components/Header";
+import { AppStackParamAuthList, AuthStackRouteProp } from "../../routes/types";
 
 const Login = () => {
     const [isActivedCheckBox, setIsActivedCheckBox] = useState<boolean>(false);
@@ -17,7 +18,12 @@ const Login = () => {
         setIsActivedCheckBox(prev => !prev);
     }
 
-    const handlerNavigationRegister = () => navigation.navigate(Route.RegisterName)
+    const handlerNavigation = 
+        <Route extends keyof AppStackParamAuthList>
+        (rote: Route, param?: AppStackParamAuthList[Route]) => { 
+        navigation.navigate(rote, param as any)
+    }
+    
 
     return (
         <>
@@ -33,21 +39,21 @@ const Login = () => {
                     title="E-mail:"
                     type="email"
                     placeholder="Digite seu e-mail"
-                    />
+                />
                 <FormInput 
                     title="Senha:"
                     type="password"
                     placeholder="Digite sua senha"
-                    />
+                />
                 <View style={styles.containerCheckBox}>
                     <CheckBox 
                         label="Manter Conectado"
                         isActived={isActivedCheckBox}
                         onToggleActive={handlerCheckBox}
-                        />
-                    <Pressable>
+                    />
+                    <TouchableOpacity onPress={() => handlerNavigation(Route.Email, {flow: 'ResetPassword'})}>
                         <Text style={styles.textForgotYourPassword}>Esqueceu sua senha?</Text>
-                    </Pressable>
+                    </TouchableOpacity>
                 </View>
             </View>
 
@@ -55,7 +61,10 @@ const Login = () => {
                 <Button size="50%" label="Entrar" onPress={() => console.log('teste')}/>
                 <View style={styles.containerRegister}>
                     <Text style={styles.textRegisterd}>Não tem uma conta?</Text>
-                    <TouchableOpacity onPress={handlerNavigationRegister} style={styles.containerLinkRegister}>
+                    <TouchableOpacity 
+                        onPress={() => handlerNavigation(Route.Name)} 
+                        style={styles.containerLinkRegister}
+                    >
                         <Text style={styles.textRegisterdBold}>Registre agora</Text>
                     </TouchableOpacity>
                 </View>
