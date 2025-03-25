@@ -1,18 +1,40 @@
-import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import styles from "./styles";
 import FormInput from "../../components/FormInput";
 import CheckBox from "../../components/CheckBox";
 import { useState } from "react";
 import Button from "../../components/Button";
 import Route from "../../routes/enum";
-import { NavigatorScreenParams, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import Logo from "../../assets/icons/light-logo.svg"
 import Header from "../../components/Header";
-import { AppStackParamAuthList, AuthStackRouteProp } from "../../routes/types";
+import { AppStackParamAuthList } from "../../routes/types";
+import { Controller, useForm } from "react-hook-form";
+import {zodResolver} from '@hookform/resolvers/zod'
+import { z } from "zod";
+
+type inputType = {
+    email: string;
+    password: string;
+}
+
+const loginSchema = z.object({
+    email: z.string().nonempty('E-mail é obrigatorio').email('Informe um email válido'),
+    password: z.string().nonempty('Senha é obrigatoria')
+});
 
 const Login = () => {
-    const [isActivedCheckBox, setIsActivedCheckBox] = useState<boolean>(false);
     const navigation = useNavigation();
+    const [isActivedCheckBox, setIsActivedCheckBox] = useState<boolean>(false);
+
+    const { control, handleSubmit, formState: { errors }, clearErrors } = useForm<inputType>({
+        resolver: zodResolver(loginSchema),
+        defaultValues: {
+            email: '',
+            password: ''
+        },
+        reValidateMode: "onSubmit"
+    });
 
     const handlerCheckBox = () => {
         setIsActivedCheckBox(prev => !prev);
@@ -20,11 +42,15 @@ const Login = () => {
 
     const handlerNavigation = 
         <Route extends keyof AppStackParamAuthList>
-        (rote: Route, param?: AppStackParamAuthList[Route]) => { 
-        navigation.navigate(rote, param as any)
+        (rote: Route, param?: AppStackParamAuthList[Route]) => {
+            navigation.navigate(rote, param as any)
+            clearErrors("password")
+    }
+
+    const handlerLogin = (data: inputType) => {
+        console.log(data);
     }
     
-
     return (
         <>
         <Header/>
@@ -35,19 +61,46 @@ const Login = () => {
             </View>
 
             <View style={styles.containerForm}>
-                <FormInput 
-                    title="E-mail:"
-                    type="email"
-                    placeholder="Digite seu e-mail"
+                <Controller
+                    control={control}
+                    name="email"
+                    render={({ field: {onChange} }) => (
+                        <FormInput 
+                            title="E-mail:"
+                            placeholder="Digite seu e-mail"
+                            onChangeText={(text) => {
+                                onChange(text);
+                                if (errors.email || errors.password) {
+                                    clearErrors(["email", "password"]);
+                                }
+                            }
+                        }
+                            errorMessage={errors.email?.message}
+                        />
+                    )}
                 />
-                <FormInput 
-                    title="Senha:"
-                    type="password"
-                    placeholder="Digite sua senha"
+                <Controller
+                    control={control}
+                    name="password"
+                    render={({ field: {onChange} }) => (
+                        <FormInput 
+                            title="Senha:"
+                            secure
+                            placeholder="Digite sua senha"
+                            onChangeText={(text) => {
+                                onChange(text);
+                                if (errors.password) {
+                                    clearErrors("password");
+                                }
+                            }
+                        }
+                            errorMessage={errors.password?.message}
+                        />
+                    )}
                 />
                 <View style={styles.containerCheckBox}>
                     <CheckBox 
-                        label="Manter Conectado"
+                        label="Manter conectado"
                         isActived={isActivedCheckBox}
                         onToggleActive={handlerCheckBox}
                     />
@@ -58,7 +111,7 @@ const Login = () => {
             </View>
 
             <View style={styles.containerAcess}>
-                <Button size="50%" label="Entrar" onPress={() => console.log('teste')}/>
+                <Button size="50%" label="Entrar" onPress={handleSubmit(handlerLogin)}/>
                 <View style={styles.containerRegister}>
                     <Text style={styles.textRegisterd}>Não tem uma conta?</Text>
                     <TouchableOpacity 
