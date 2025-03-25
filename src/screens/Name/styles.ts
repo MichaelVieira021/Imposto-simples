@@ -18,7 +18,11 @@ const styles = StyleSheet.create({
     containerNext: {
         gap: Spaces[30],
         alignItems: 'center'
-    }
+    },
+    error: {
+        color: 'red',
+        marginTop: 5,
+      },
 })
 
 export default styles;
