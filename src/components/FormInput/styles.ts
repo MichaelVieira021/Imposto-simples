@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     },
     errorMessage: {
         ...typescale.font.regular14,
-        color: Colors.orange,
+        color: Colors.red,
     },
     containerInput: {
         // backgroundColor: 'red',

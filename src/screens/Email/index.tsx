@@ -23,13 +23,13 @@ const Email = () => {
     const navigation = useNavigation();
 
     const inputSchema = z.object({
-        email: z.string().nonempty('E-mail é obrigatorio').email('Informe um e-mail válido'),
+        email: z.string().nonempty('E-mail obrigatorio').email('Informe um e-mail válido'),
         confirmEmail: z.string().optional(),
     }).refine(data => {
         if (flow === 'Register') return data.email === data.confirmEmail
         else return true
     }, {
-        message: 'Os e-mails não são iguais',
+        message: 'Os e-mails não coincidem',
         path: ['confirmEmail']
     })
 
@@ -67,6 +67,7 @@ const Email = () => {
                             <FormInput 
                                 title="E-mail"
                                 placeholder="Digite seu e-mail"
+                                keyboardType="email-address"
                                 onChangeText={(text) => {
                                         onChange(text);
                                         if (errors.email || errors.confirmEmail) {
@@ -84,7 +85,7 @@ const Email = () => {
                         name="confirmEmail"
                         render={({field: {onChange}}) => (
                             <FormInput 
-                                title="Repita o e-mail"
+                                title="Confirmar e-mail"
                                 placeholder="Confirme seu e-mail"
                                 keyboardType="email-address"
                                 onChangeText={(text) => {
@@ -118,7 +119,7 @@ const getFlowDetails = (flow: flow) => {
     if (flow === 'Register') {
         return {
             total: 3,
-            actual: 3,
+            actual: 2,
             title: undefined,
             nextRoute: Route.Password,
             navigationParams: () => undefined

@@ -18,19 +18,19 @@ type inputType = {
 
 const loginSchema = z.object({
     password: z.string()
-        .nonempty('Senha é obrigatoria')
+        .nonempty('Senha obrigatoria')
         .min(8, "A senha deve ter no mínimo 8 caracteres")
         .regex(/[A-Z]/, "Deve conter pelo menos 1 letra maiúscula")
         .regex(/[0-9]/, "Deve conter pelo menos 1 número")
-        .regex(/[!@#$%^&*(),.?":{}|<>]/, "Deve conter pelo menos 1 caractere especial")
+        .regex(/[!@#$%^&*(),.?"':{};|<>]/, "Deve conter pelo menos 1 caractere especial")
         // .refine(
         //     (value) => !/\s/.test(value),
         //     { message: "Remova os espaços para continuar" }
         //   )
         .refine(
-            (value) => /^[A-Za-z0-9!@#$%^&*(),.?":{}|<>]+$/.test(value),
+            (value) => /^[A-Za-z0-9!@#$%^&*(),.?"':{};|<>]+$/.test(value),
             {
-              message: "Caracteres inválidos. Use apenas letras, números e os símbolos permitidos.",
+              message: "Caracteres inválidos. Use apenas letras, números e os símbolos permitidos. !@#$%^&*(),.?\":{};|<>]'/</>",
             }
           ),
     confirmPassword: z.string()
@@ -70,6 +70,7 @@ const Password = () => {
                                 title="Senha" 
                                 secure
                                 placeholder="Digite sua senha"
+                                keyboardType="default"
                                 onChangeText={(text) => {
                                     onChange(text);
                                     if (errors.password || errors.confirmPassword) {
@@ -86,9 +87,10 @@ const Password = () => {
                         name="confirmPassword"
                         render={({field: {onChange}}) => (
                             <FormInput 
-                                title="Repita a senha" 
+                                title="Confirmar senha" 
                                 secure
                                 placeholder="Confirme sua senha"
+                                keyboardType="default"
                                 onChangeText={(text) => {
                                     onChange(text);
                                     if (errors.confirmPassword) {

@@ -8,7 +8,8 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
         alignItems: 'center',
-        gap: 5
+        gap: 5,
+        padding: 5
     },
     title: {
         ...typescale.font.bold16,

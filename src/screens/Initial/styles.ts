@@ -26,7 +26,8 @@ const styles = StyleSheet.create({
     },
     subText: {
         ...typescale.font.regular16,
-        color: Colors.black
+        color: Colors.black,
+        textAlign: 'center'
     },
     bar: {
         flex: 1,

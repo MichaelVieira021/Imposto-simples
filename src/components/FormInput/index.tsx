@@ -24,7 +24,7 @@ const FormInput: FC<IFormInputProps> = ({title, secure, errorMessage, ...textInp
                     selectionHandleColor={Colors.green}
                     secureTextEntry={secure && seePass}
                     placeholderTextColor={Colors.blackT30}
-                    style={[styles.input, errorMessage && {borderColor: Colors.orange}]}
+                    style={[styles.input, errorMessage && {borderColor: Colors.red}]}
                     {...textInputProps}
                 />
                 {secure && (!seePass ?

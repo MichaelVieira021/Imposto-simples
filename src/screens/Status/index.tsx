@@ -23,10 +23,10 @@ const Status = () => {
                 <View style={styles.containerBody1}>
                     {flow === 'Register'?
                         <>
-                            <Check width={200}/> 
-                            <Text style={styles.title}>Parabéns!</Text>
+                            <Check width={200}/>
+                            <Text style={styles.title}>Conta Criada com Sucesso!</Text>
                             <View style={styles.bar}/>
-                            <Text style={styles.subTitle}>Sua conta foi criado com sucesso</Text>
+                            <Text style={styles.subTitle}>Sua jornada começa aqui. Faça login agora e explore as diversas ferramentas e recursos que temos para oferecer.</Text>
      
                         </>
                         : 

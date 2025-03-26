@@ -19,8 +19,8 @@ type inputType = {
 }
 
 const loginSchema = z.object({
-    email: z.string().nonempty('E-mail é obrigatorio').email('Informe um email válido'),
-    password: z.string().nonempty('Senha é obrigatoria')
+    email: z.string().nonempty('E-mail obrigatorio').email('Informe um email válido'),
+    password: z.string().nonempty('Senha obrigatoria')
 });
 
 const Login = () => {
@@ -68,6 +68,7 @@ const Login = () => {
                         <FormInput 
                             title="E-mail:"
                             placeholder="Digite seu e-mail"
+                            keyboardType="email-address"
                             onChangeText={(text) => {
                                 onChange(text);
                                 if (errors.email || errors.password) {
@@ -87,6 +88,7 @@ const Login = () => {
                             title="Senha:"
                             secure
                             placeholder="Digite sua senha"
+                            keyboardType="default"
                             onChangeText={(text) => {
                                 onChange(text);
                                 if (errors.password) {
@@ -104,7 +106,10 @@ const Login = () => {
                         isActived={isActivedCheckBox}
                         onToggleActive={handlerCheckBox}
                     />
-                    <TouchableOpacity onPress={() => handlerNavigation(Route.Email, {flow: 'ResetPassword'})}>
+                    <TouchableOpacity 
+                        onPress={() => handlerNavigation(Route.Email, {flow: 'ResetPassword'})} 
+                        style={styles.containerForgot}
+                    >
                         <Text style={styles.textForgotYourPassword}>Esqueceu sua senha?</Text>
                     </TouchableOpacity>
                 </View>

@@ -16,7 +16,7 @@ type inputType = {
 }
 
 const nameSchema = z.object({
-    name: z.string().nonempty('Nome é o brigatorio').min(2, 'Minimo 2 caracteres')
+    name: z.string().nonempty('Nome obrigatorio').min(2, 'Minimo 2 caracteres')
 })
 
 const Name = () => {
