@@ -16,7 +16,7 @@ const fontSizes: FontSizes = {
   },
   size14: {
     fontSize: 14,
-    lineHeight: 15
+    lineHeight: 20
   },
   size16: {
     fontSize: 16,
