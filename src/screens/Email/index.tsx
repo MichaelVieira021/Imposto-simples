@@ -121,7 +121,7 @@ const getFlowDetails = (flow: flow) => {
             actual: 3,
             title: undefined,
             nextRoute: Route.Password,
-            navigationParams: () => ({ flow })
+            navigationParams: () => undefined
         };
     } else {
         return {
