@@ -7,21 +7,51 @@ import FormInput from "../../components/FormInput";
 import Header from "../../components/Header";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import Route from "../../routes/enum";
-import { AppStackParamAuthList } from "../../routes/types";
-import { useState } from "react";
+import { AppStackParamAuthList, flow } from "../../routes/types";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+type inputType = {
+    email: string;
+    confirmEmail?: string;
+}
+
 
 const Email = () => {
-    const navigation = useNavigation();
     const { flow } = useRoute<RouteProp<AppStackParamAuthList, Route.Email>>().params
-    const [email, setEmail] = useState<string>('');
+    const navigation = useNavigation();
 
-    const total = flow === 'Register' ? 3 : 4
-    const actual = flow === 'Register' ? 2 : 1
+    const inputSchema = z.object({
+        email: z.string().nonempty('E-mail obrigatorio').email('Informe um e-mail válido'),
+        confirmEmail: z.string().optional(),
+    }).refine(data => {
+        if (flow === 'Register') return data.email === data.confirmEmail
+        else return true
+    }, {
+        message: 'Os e-mails não coincidem',
+        path: ['confirmEmail']
+    })
 
+    const { control, handleSubmit, formState: {errors}, clearErrors } = useForm<inputType>({
+        resolver: zodResolver(inputSchema),
+        defaultValues: {
+            email: '',
+            confirmEmail: ''
+        },
+        reValidateMode: "onSubmit"
+    });
+
+    const { actual, navigationParams, nextRoute, title, total } = getFlowDetails(flow);
+    
     const handlerNavigation = 
-        <Route extends keyof AppStackParamAuthList>
-        (rote: Route, param?: AppStackParamAuthList[Route]) => { 
+    <Route extends keyof AppStackParamAuthList>
+    (rote: Route, param?: AppStackParamAuthList[Route]) => { 
         navigation.navigate(rote, param as any)
+    }
+    
+    const onNext = (data: inputType) => {
+        handlerNavigation(nextRoute, navigationParams(data))
     }
 
     return (
@@ -29,25 +59,54 @@ const Email = () => {
             <Header />
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
-                    <Title label={flow === 'ResetPassword' ? 'Redefinir senha' : undefined}/>
-                    <FormInput 
-                        title="E-mail"
-                        type="email"
-                        placeholder="Digite seu e-mail"
-                        onChangeText={setEmail}
-                        value={email}
+                    <Title label={title}/>
+                    <Controller
+                        control={control}
+                        name="email"
+                        render={({field: {onChange}}) => (
+                            <FormInput 
+                                title="E-mail"
+                                placeholder="Digite seu e-mail"
+                                keyboardType="email-address"
+                                onChangeText={(text) => {
+                                        onChange(text);
+                                        if (errors.email || errors.confirmEmail) {
+                                            clearErrors(["confirmEmail", "email"]);
+                                        }
+                                    }
+                                }
+                                errorMessage={errors.email?.message}
+                            />
+                        )}
                     />
                     {flow === 'Register' &&
-                        <FormInput 
-                            title="Repita o e-mail"
-                            type="email"
-                            placeholder="Confirme seu e-mail"
+                    <Controller
+                        control={control}
+                        name="confirmEmail"
+                        render={({field: {onChange}}) => (
+                            <FormInput 
+                                title="Confirmar e-mail"
+                                placeholder="Confirme seu e-mail"
+                                keyboardType="email-address"
+                                onChangeText={(text) => {
+                                    onChange(text);
+                                    if (errors.confirmEmail) {
+                                        clearErrors("confirmEmail");
+                                    }
+                                }
+                            }
+                                errorMessage={errors.confirmEmail?.message}
+                            />
+                        )}
                         />
                     }
                 </View>
                 <View style={styles.containerNext}>
                     <ProgressBar total={total} actual={actual}/>
-                    <Button label="Continuar" onPress={() => handlerNavigation(flow === 'Register' ? Route.Password : Route.ConfirmSendCode, flow === 'Register' ? { flow: 'Register' } : { email: email} )}/>
+                    <Button 
+                        label="Continuar" 
+                        onPress={handleSubmit(onNext)}
+                    />
                 </View>
             </ScrollView>
         </>
@@ -55,3 +114,23 @@ const Email = () => {
 }
 
 export default Email;
+
+const getFlowDetails = (flow: flow) => {
+    if (flow === 'Register') {
+        return {
+            total: 3,
+            actual: 2,
+            title: undefined,
+            nextRoute: Route.Password,
+            navigationParams: () => undefined
+        };
+    } else {
+        return {
+            total: 2,
+            actual: 1,
+            title: 'Redefinir senha',
+            nextRoute: Route.ConfirmSendCode,
+            navigationParams: (data: inputType) => ({ email: data.email })
+        };
+    }
+};

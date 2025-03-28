@@ -7,9 +7,32 @@ import FormInput from "../../components/FormInput";
 import Header from "../../components/Header";
 import { useNavigation } from "@react-navigation/native";
 import Route from "../../routes/enum";
+import { Controller, useForm } from "react-hook-form";
+import {zodResolver} from '@hookform/resolvers/zod'
+import { z } from 'zod'
+
+type inputType = {
+    name: string;
+}
+
+const nameSchema = z.object({
+    name: z.string().nonempty('Nome obrigatorio').min(2, 'Minimo 2 caracteres')
+})
 
 const Name = () => {
     const navigation = useNavigation();
+
+    const { control, handleSubmit, formState: {errors}, clearErrors } = useForm<inputType>({
+        resolver: zodResolver(nameSchema),
+        defaultValues: {
+            name: ''
+        },
+        reValidateMode: 'onSubmit'
+    });
+
+    const handlerNavigation = async (data: inputType) => { 
+        navigation.navigate(Route.Email, {flow: 'Register'})
+    }
 
     return (
         <>
@@ -17,15 +40,29 @@ const Name = () => {
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
                     <Title/>
-                    <FormInput 
-                        title="Nome"
-                        type="email"
-                        placeholder="Digite seu nome"
+                    <Controller
+                        control={control}
+                        name="name"
+                        render={({ field: { onChange }}) => (
+                            <FormInput 
+                                title="Nome"
+                                placeholder="Digite seu nome"
+                                keyboardType="default"
+                                onChangeText={(text) => {
+                                        onChange(text);
+                                        if (errors.name) {
+                                            clearErrors("name");
+                                        }
+                                    }
+                                }
+                                errorMessage={errors.name?.message}
+                            />
+                        )}
                     />
                 </View>
                 <View style={styles.containerNext}>
                     <ProgressBar total={3} actual={1}/>
-                    <Button label="Continuar" onPress={() => navigation.navigate(Route.Email, {flow: 'Register'})}/>
+                    <Button label="Continuar" onPress={handleSubmit(handlerNavigation)}/>
                 </View>
             </ScrollView>
         </>

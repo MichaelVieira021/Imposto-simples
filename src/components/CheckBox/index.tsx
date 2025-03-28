@@ -12,12 +12,12 @@ interface IProps {
 const CheckBox: FC<IProps> = ({isActived, label, onToggleActive}) => {
 
     return (
-        <View style={styles.container}>
+        <Pressable style={styles.container} onPress={onToggleActive}>
             <Pressable style={{ padding: 5}} onPress={onToggleActive}>
                 <View style={[styles.checkBox, isActived ? styles.checkBoxActived : null]}/>
             </Pressable>
             <Text style={styles.label}>{label}</Text>
-        </View>
+        </Pressable>
     );
 }
 

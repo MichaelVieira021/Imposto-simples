@@ -12,7 +12,7 @@ enum Colors {
     green = 'rgba(51,171,123,1)',
     darkGreen = 'rgba(21,69,50,1)',
     blue = 'rgba(15,119,240,1)',
-    orange = 'rgba(207,67,50,1)'
+    red = 'rgba(207,67,50,1)'
   }
   
   export default Colors;

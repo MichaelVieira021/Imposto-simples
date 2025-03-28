@@ -72,6 +72,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: Spaces[25],
         marginVertical: Spaces[30]
+    },
+    containerForgot: {
+        padding: 5
     }
 })
 

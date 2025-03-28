@@ -4,12 +4,12 @@ import Button from "../../components/Button";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import Route from "../../routes/enum";
 import Check from "../../assets/icons/check.svg"
-import Check_Reset_Pass from "../../assets/icons/check-lock.svg"
+import Check_Reset_Pass from "../../assets/icons/email-inbox.svg"
 import { AppStackParamAuthList } from "../../routes/types";
 
 const Status = () => {
-    const navigation = useNavigation();
     const { flow } = useRoute<RouteProp<AppStackParamAuthList, Route.Status>>().params
+    const navigation = useNavigation();
 
     const handlerNavigation = () => {
         navigation.reset({
@@ -23,18 +23,18 @@ const Status = () => {
                 <View style={styles.containerBody1}>
                     {flow === 'Register'?
                         <>
-                            <Check width={200}/> 
-                            <Text style={styles.title}>Parabéns!</Text>
+                            <Check width={200}/>
+                            <Text style={styles.title}>Conta Criada com Sucesso!</Text>
                             <View style={styles.bar}/>
-                            <Text style={styles.subTitle}>Sua conta foi criado com sucesso</Text>
+                            <Text style={styles.subTitle}>Sua jornada começa aqui. Faça login agora e explore as diversas ferramentas e recursos que temos para oferecer.</Text>
      
                         </>
                         : 
                         <>
                             <Check_Reset_Pass width={200}/> 
-                            <Text style={styles.title}>Redefinição Concluída</Text>
+                            <Text style={styles.title}>Link de Redefinição de Senha Enviado com Sucesso</Text>
                             <View style={styles.bar}/>
-                            <Text style={styles.subTitle}>Sua senha foi redefinida com sucesso. Agora você pode acessar sua conta.</Text>
+                            <Text style={styles.subTitle}>Verifique sua caixa de entrada: Enviamos um e-mail com instruções detalhadas para redefinir sua senha. Caso não encontre o e-mail, verifique sua pasta de spam ou lixo eletrônico.</Text>
                         </>
                     }
                 </View>

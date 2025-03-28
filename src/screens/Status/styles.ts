@@ -25,14 +25,15 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     subTitle: {
-        ...typescale.font.regular20,
+        ...typescale.font.regular16,
         color: Colors.black,
         textAlign: 'center'
     },
     title: {
-        ...typescale.font.bold32,
+        ...typescale.font.bold24,
         color: Colors.black,
-        marginTop: Spaces[40]
+        marginTop: Spaces[40],
+        textAlign: 'center'
     },
     containerNext: {
         gap: Spaces[30],

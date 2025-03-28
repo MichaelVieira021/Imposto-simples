@@ -1,8 +1,5 @@
-import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import styles from "./styles";
-import FormInput from "../../components/FormInput";
-import CheckBox from "../../components/CheckBox";
-import { useState } from "react";
 import Button from "../../components/Button";
 import Colors from "../../styles/colors";
 import Route from "../../routes/enum";
@@ -18,9 +15,8 @@ const Initial = () => {
         <ScrollView contentContainerStyle={styles.container} bounces>
             <View style={styles.containerLogo}>
                 <Logo width={150}/>
-                <View style={[styles.bar, {width: '30%'}]}/>
-                <Text style={styles.text}>Seja Bem Vindo!</Text>
-                <Text style={styles.subText}>Escolha uma forma para se conectar</Text>
+                <Text style={styles.text}>Vamos começar!</Text>
+                <Text style={styles.subText}>Entre com um dos métodos abaixo e aproveite sua experiência na plataforma</Text>
             </View>
             <View style={styles.containerButton}>
                 <Button 
@@ -30,7 +26,7 @@ const Initial = () => {
                 />
                 <Button 
                     label="Entrar com Google +"
-                    style={{ backgroundColor: Colors.orange}}
+                    style={{ backgroundColor: Colors.red}}
                     onPress={() => console.log('teste')}
                 />
                 <View style={styles.containerBar}>
