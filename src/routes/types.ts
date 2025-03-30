@@ -17,6 +17,10 @@ export type AppStackParamAuthList = {
 
 }
 
+export type AppStackParamList = {
+  [Route.Home]: undefined
+}
+
 // Tipo genérico para as propriedades de navegação de cada tela (usando a enum Route)
 export type AuthStackScreenProps<T extends keyof AppStackParamAuthList> =
   NativeStackScreenProps<AppStackParamAuthList, T>;
@@ -28,3 +32,15 @@ export type AuthStackNavigationProp<T extends keyof AppStackParamAuthList> =
 // Tipo genérico para as propriedades de rota (usando a enum Route)
 export type AuthStackRouteProp<T extends keyof AppStackParamAuthList> =
   RouteProp<AppStackParamAuthList, T>;
+
+  // Tipo genérico para as propriedades de navegação de cada tela (usando a enum Route)
+export type AppStackScreenProps<T extends keyof AppStackParamList> =
+NativeStackScreenProps<AppStackParamList, T>;
+
+// Tipo genérico para as propriedades de navegação (usando a enum Route)
+export type AppStackNavigationProp<T extends keyof AppStackParamList> =
+NativeStackNavigationProp<AppStackParamList, T>;
+
+// Tipo genérico para as propriedades de rota (usando a enum Route)
+export type AppStackRouteProp<T extends keyof AppStackParamList> =
+RouteProp<AppStackParamList, T>;
