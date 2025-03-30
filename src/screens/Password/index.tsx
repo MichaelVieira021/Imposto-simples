@@ -10,6 +10,10 @@ import Route from "../../routes/enum";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useRegistrationContext } from "../../hooks/useAppContext";
+import AlertModal from "../../components/AlertModal";
+import { useState } from "react";
+import uiMessage from "../../utils/firebase/uiMessage";
 
 type inputType = {
     password: string;
@@ -23,10 +27,6 @@ const loginSchema = z.object({
         .regex(/[A-Z]/, "Deve conter pelo menos 1 letra maiúscula")
         .regex(/[0-9]/, "Deve conter pelo menos 1 número")
         .regex(/[!@#$%^&*(),.?"':{};|<>]/, "Deve conter pelo menos 1 caractere especial")
-        // .refine(
-        //     (value) => !/\s/.test(value),
-        //     { message: "Remova os espaços para continuar" }
-        //   )
         .refine(
             (value) => /^[A-Za-z0-9!@#$%^&*(),.?"':{};|<>]+$/.test(value),
             {
@@ -41,7 +41,14 @@ const loginSchema = z.object({
 
 const Password = () => {
     const navigation = useNavigation();
-
+    const { userDataForRegistration ,onChangeDataUserForRegistration, onSaveUser } = useRegistrationContext();
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [messageError, setMessageError] = useState({
+        visible: false,
+        title: '',
+        description: '',
+      });
+    
     const { control, handleSubmit, formState: {errors}, clearErrors } = useForm<inputType>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
@@ -52,7 +59,21 @@ const Password = () => {
     });
 
     const handlerNavigation = (data: inputType) => {
-        navigation.navigate(Route.Status, {flow: 'Register' })
+        setIsLoading(true)
+        onChangeDataUserForRegistration({ password: data.password })
+        try {
+            // throw new Error('Error inesperado')
+            onSaveUser({ ...userDataForRegistration, password: data.password})
+            navigation.navigate(Route.Status, {flow: 'Register' })
+        } catch(error: any) {
+            setMessageError({
+                visible: true,
+                title: uiMessage.errorTitle,
+                description: error.message
+            })
+        } finally {
+            setIsLoading(false)
+        }
     }
 
     return (
@@ -107,6 +128,18 @@ const Password = () => {
                     <ProgressBar total={3} actual={3}/>
                     <Button label="Continuar" onPress={handleSubmit(handlerNavigation)}/>
                 </View>
+                <AlertModal 
+                    onPress={() =>
+                    setMessageError({
+                        visible: false,
+                        title: '',
+                        description: '',
+                    })
+                    }
+                    visible={messageError.visible}
+                    title={messageError.title}
+                    description={messageError.description}
+                />
             </ScrollView>
         </>
     )

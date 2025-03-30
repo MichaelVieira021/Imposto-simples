@@ -11,6 +11,14 @@ import { AppStackParamAuthList, flow } from "../../routes/types";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRegistrationContext } from "../../hooks/useAppContext";
+import {collection, getDocs, getFirestore, query, where} from "@react-native-firebase/firestore"
+import {authFirebase} from "../../utils/firebase/config"
+import { useState } from "react";
+import AlertModal from "../../components/AlertModal";
+import { ButtonState } from "../../components/LoadingIcon/enum";
+import uiMessage from "../../utils/firebase/uiMessage";
+
 
 type inputType = {
     email: string;
@@ -20,7 +28,15 @@ type inputType = {
 
 const Email = () => {
     const { flow } = useRoute<RouteProp<AppStackParamAuthList, Route.Email>>().params
+    const { onChangeDataUserForRegistration } = useRegistrationContext();
     const navigation = useNavigation();
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [messageError, setMessageError] = useState({
+        visible: false,
+        title: '',
+        description: '',
+      });
+        
 
     const inputSchema = z.object({
         email: z.string().nonempty('E-mail obrigatorio').email('Informe um e-mail válido'),
@@ -50,8 +66,30 @@ const Email = () => {
         navigation.navigate(rote, param as any)
     }
     
-    const onNext = (data: inputType) => {
-        handlerNavigation(nextRoute, navigationParams(data))
+    const onNext = async (data: inputType) => {
+        if (flow === 'Register') {
+            setIsLoading(true)
+            const userDocument = query(collection(getFirestore(), 'users'), where('email', '==', data.email))
+
+            getDocs(userDocument).then((response) => {
+                console.log(response.docs);
+                if (response.docs.length > 0){
+                    throw new Error('E-mail já está em uso')
+                }
+                onChangeDataUserForRegistration({ email: data.email })
+                handlerNavigation(nextRoute, navigationParams(data))
+            }).catch((error) => {
+                setMessageError({
+                    visible: true,
+                    title: uiMessage.errorTitle,
+                    description: error.message
+                })
+            }).finally(() => {
+                setIsLoading(false)
+            })    
+        } else {
+            handlerNavigation(nextRoute, navigationParams(data))
+        }
     }
 
     return (
@@ -106,8 +144,21 @@ const Email = () => {
                     <Button 
                         label="Continuar" 
                         onPress={handleSubmit(onNext)}
+                        status={isLoading ? ButtonState.loading : ButtonState.enabled}
                     />
                 </View>
+                <AlertModal
+                    onPress={() =>
+                    setMessageError({
+                        visible: false,
+                        title: '',
+                        description: '',
+                    })
+                    }
+                    visible={messageError.visible}
+                    title={messageError.title}
+                    description={messageError.description}
+                />
             </ScrollView>
         </>
     )
@@ -115,7 +166,15 @@ const Email = () => {
 
 export default Email;
 
-const getFlowDetails = (flow: flow) => {
+type FlowConfig = {
+    total: number;
+    actual: number;
+    title?: string;
+    nextRoute: keyof AppStackParamAuthList;
+    navigationParams: (data: any) => any;
+};
+
+const getFlowDetails = (flow: flow): FlowConfig => {
     if (flow === 'Register') {
         return {
             total: 3,
@@ -129,7 +188,7 @@ const getFlowDetails = (flow: flow) => {
             total: 2,
             actual: 1,
             title: 'Redefinir senha',
-            nextRoute: Route.ConfirmSendCode,
+            nextRoute: Route.ConfirmSendCode, 
             navigationParams: (data: inputType) => ({ email: data.email })
         };
     }

@@ -10,6 +10,7 @@ import Route from "../../routes/enum";
 import { Controller, useForm } from "react-hook-form";
 import {zodResolver} from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useRegistrationContext } from "../../hooks/useAppContext";
 
 type inputType = {
     name: string;
@@ -21,6 +22,7 @@ const nameSchema = z.object({
 
 const Name = () => {
     const navigation = useNavigation();
+    const { onChangeDataUserForRegistration, onSaveUser, userDataForRegistration } = useRegistrationContext();
 
     const { control, handleSubmit, formState: {errors}, clearErrors } = useForm<inputType>({
         resolver: zodResolver(nameSchema),
@@ -30,7 +32,8 @@ const Name = () => {
         reValidateMode: 'onSubmit'
     });
 
-    const handlerNavigation = async (data: inputType) => { 
+    const handlerNavigation = async (data: inputType) => {
+        onChangeDataUserForRegistration({ name: data.name })
         navigation.navigate(Route.Email, {flow: 'Register'})
     }
 
