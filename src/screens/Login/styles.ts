@@ -5,9 +5,9 @@ import Colors from "../../styles/colors";
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         paddingVertical: Spaces[40],
-        paddingHorizontal: Spaces[30],
+        paddingHorizontal: Spaces[20],
         backgroundColor: Colors.white,
         // justifyContent: 'center',
         gap:30
@@ -19,10 +19,11 @@ const styles = StyleSheet.create({
         gap: Spaces[25]
     },
     containerCheckBox: {
-        paddingHorizontal: 10,
+        // paddingHorizontal: 10,
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center'
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        gap: 20
     },
     text: {
         ...typescale.font.regular32,
