@@ -3839,6 +3839,7 @@ __metadata:
     eslint: "npm:^8.19.0"
     jest: "npm:^29.6.3"
     lottie-react-native: "npm:^7.2.2"
+    lucide-react-native: "npm:^0.555.0"
     prettier: "npm:2.8.8"
     react: "npm:19.0.0"
     react-hook-form: "npm:^7.54.2"
@@ -7845,6 +7846,17 @@ __metadata:
   dependencies:
     yallist: "npm:^3.0.2"
   checksum: 10c0/89b2ef2ef45f543011e38737b8a8622a2f8998cddf0e5437174ef8f1f70a8b9d14a918ab3e232cb3ba343b7abddffa667f0b59075b2b80e6b4d63c3de6127482
+  languageName: node
+  linkType: hard
+
+"lucide-react-native@npm:^0.555.0":
+  version: 0.555.0
+  resolution: "lucide-react-native@npm:0.555.0"
+  peerDependencies:
+    react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-native: "*"
+    react-native-svg: ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0
+  checksum: 10c0/3e3f839556173fd46c96d89f7825432240252fc44e476d4613a83da52c4ea4783f6486229677c0de1661c59f974bf9ced20be42c9e8a4df222256e42b9f76f5f
   languageName: node
   linkType: hard
 
