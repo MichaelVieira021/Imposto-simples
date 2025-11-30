@@ -3,13 +3,11 @@ import typescale from "../../styles/typescale";
 import Colors from "../../styles/colors";
 
 const styles = StyleSheet.create({
-    container: {
-
-    },
+    container: {},
     title: {
         ...typescale.font.bold20,
-        color: Colors.gray
-    }
-})
+        color: Colors.gray,
+    },
+});
 
 export default styles;

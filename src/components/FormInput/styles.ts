@@ -2,7 +2,6 @@ import { StyleSheet } from "react-native";
 import Colors from "../../styles/colors";
 import typescale from "../../styles/typescale";
 
-
 const styles = StyleSheet.create({
     container: {
         gap: 5,
@@ -15,11 +14,11 @@ const styles = StyleSheet.create({
         padding: 15,
         paddingRight: 50,
         ...typescale.font.regular16,
-        color: Colors.black
+        color: Colors.black,
     },
     title: {
         ...typescale.font.bold16,
-        color: Colors.black
+        color: Colors.black,
     },
     errorMessage: {
         ...typescale.font.regular14,
@@ -30,12 +29,12 @@ const styles = StyleSheet.create({
         // justifyContent: 'center'
     },
     viewPass: {
-        position: 'absolute',
+        position: "absolute",
         // backgroundColor: 'red',
         padding: 12,
         right: 1,
-        top: 1
-    }
-})
+        top: 1,
+    },
+});
 
 export default styles;

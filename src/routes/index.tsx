@@ -4,12 +4,12 @@ import { useAuthContext } from "../hooks/useAppContext";
 import AppStack from "./AppStack.routes";
 
 const Routes = () => {
-    const {auth} = useAuthContext();
+    const { auth } = useAuthContext();
     return (
         <NavigationContainer>
-            {auth ? <AppStack/> : <AuthStack/>}
+            {auth ? <AppStack /> : <AuthStack />}
         </NavigationContainer>
-    )
-}
+    );
+};
 
 export default Routes;

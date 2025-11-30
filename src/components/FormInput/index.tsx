@@ -1,17 +1,28 @@
-import { Text, TextInput, TextInputProps, TouchableOpacity, View } from "react-native";
+import {
+    Text,
+    TextInput,
+    TextInputProps,
+    TouchableOpacity,
+    View,
+} from "react-native";
 import styles from "./styles";
 import { FC, useState } from "react";
 import Colors from "../../styles/colors";
-import Yey_lock from '../../assets/icons/eye-lock2.svg'
-import Yey_See from '../../assets/icons/eye-lock.svg'
+import Yey_lock from "../../assets/icons/eye-lock2.svg";
+import Yey_See from "../../assets/icons/eye-lock.svg";
 
-interface IFormInputProps extends TextInputProps{
+interface IFormInputProps extends TextInputProps {
     title: string;
     secure?: boolean;
     errorMessage?: string;
 }
 
-const FormInput: FC<IFormInputProps> = ({title, secure, errorMessage, ...textInputProps}) => {
+const FormInput: FC<IFormInputProps> = ({
+    title,
+    secure,
+    errorMessage,
+    ...textInputProps
+}) => {
     const [seePass, setSeePass] = useState<boolean>(!!secure);
     return (
         <View style={styles.container}>
@@ -24,22 +35,30 @@ const FormInput: FC<IFormInputProps> = ({title, secure, errorMessage, ...textInp
                     selectionHandleColor={Colors.green}
                     secureTextEntry={secure && seePass}
                     placeholderTextColor={Colors.blackT30}
-                    style={[styles.input, errorMessage && {borderColor: Colors.red}]}
+                    style={[
+                        styles.input,
+                        errorMessage && { borderColor: Colors.red },
+                    ]}
                     {...textInputProps}
                 />
-                {secure && (!seePass ?
-                    <TouchableOpacity onPress={() => setSeePass(prev => !prev)} style={styles.viewPass}>
-                        <Yey_lock height={25} width={25}/>
-                    </TouchableOpacity>
-                    :
-                    <TouchableOpacity onPress={() => setSeePass(prev => !prev)} style={styles.viewPass}>
-                        <Yey_See height={25} width={25}/>
-                    </TouchableOpacity>
-                )}
+                {secure &&
+                    (!seePass ? (
+                        <TouchableOpacity
+                            onPress={() => setSeePass(prev => !prev)}
+                            style={styles.viewPass}>
+                            <Yey_lock height={25} width={25} />
+                        </TouchableOpacity>
+                    ) : (
+                        <TouchableOpacity
+                            onPress={() => setSeePass(prev => !prev)}
+                            style={styles.viewPass}>
+                            <Yey_See height={25} width={25} />
+                        </TouchableOpacity>
+                    ))}
             </View>
             <Text style={styles.errorMessage}>{errorMessage}</Text>
         </View>
     );
-}
+};
 
 export default FormInput;

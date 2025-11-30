@@ -9,25 +9,25 @@ const styles = StyleSheet.create({
         paddingVertical: Spaces[40],
         paddingHorizontal: Spaces[30],
         backgroundColor: Colors.white,
-        justifyContent: 'space-between',
-        gap:30
+        justifyContent: "space-between",
+        gap: 30,
     },
     containerBody: {
         gap: Spaces[40],
     },
     containerNext: {
         gap: Spaces[30],
-        alignItems: 'center'
+        alignItems: "center",
     },
     textInformation: {
         ...typescale.font.regular16,
         color: Colors.black,
-        textAlign: 'center'
+        textAlign: "center",
     },
     textEmail: {
         ...typescale.font.bold20,
-        color: Colors.green
-    }
-})
+        color: Colors.green,
+    },
+});
 
 export default styles;
