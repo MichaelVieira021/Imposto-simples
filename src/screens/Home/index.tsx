@@ -1,26 +1,18 @@
-import { ScrollView, Text, View } from "react-native";
-import styles from "./styles";
-import Button from "../../components/Button";
-import { useNavigation } from "@react-navigation/native";
-import { useAuthContext } from "../../hooks/useAppContext";
-import LoadingIcon from "../../components/LoadingIcon";
-import { LoadingColor, LoadingSize } from "../../components/LoadingIcon/enum";
+import UserHeader from "../../components/UserHeader";
+import Inss from "../INSS";
+import Page from "../../components/Page";
+import Colors from "../../styles/colors";
 
 const Home = () => {
-    const navigation = useNavigation();
-    const {logouth, user} = useAuthContext();
-
     return (
-        <ScrollView contentContainerStyle={styles.container} bounces>
-            <View style={styles.containerBody}>
-                <Text style={styles.text}>HOME</Text>
-            <LoadingIcon color={LoadingColor.GREEN} size={LoadingSize.LARGE}/>
-            <Text style={styles.text}>{user.name}</Text>
-            <Text style={styles.text}>{user.email}</Text>
-            </View>
-                <Button label="Sair" onPress={logouth}/>
-        </ScrollView>
-    )
-}
+        <Page
+            backgroundColor={Colors.green}
+            statusBarStyle="light-content"
+            edges={["top"]}>
+            <UserHeader />
+            <Inss />
+        </Page>
+    );
+};
 
 export default Home;

@@ -8,68 +8,76 @@ import Header from "../../components/Header";
 import { useNavigation } from "@react-navigation/native";
 import Route from "../../routes/enum";
 import { Controller, useForm } from "react-hook-form";
-import {zodResolver} from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { useRegistrationContext } from "../../hooks/useAppContext";
+import Page from "../../components/Page";
 
 type inputType = {
     name: string;
-}
+};
 
 const nameSchema = z.object({
-    name: z.string().nonempty('Nome obrigatorio').min(2, 'Minimo 2 caracteres')
-})
+    name: z.string().nonempty("Nome obrigatorio").min(2, "Minimo 2 caracteres"),
+});
 
 const Name = () => {
     const navigation = useNavigation();
-    const { onChangeDataUserForRegistration, onSaveUser, userDataForRegistration } = useRegistrationContext();
+    const { onChangeDataUserForRegistration } = useRegistrationContext();
 
-    const { control, handleSubmit, formState: {errors}, clearErrors } = useForm<inputType>({
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+        clearErrors,
+    } = useForm<inputType>({
         resolver: zodResolver(nameSchema),
         defaultValues: {
-            name: ''
+            name: "",
         },
-        reValidateMode: 'onSubmit'
+        reValidateMode: "onSubmit",
     });
 
     const handlerNavigation = async (data: inputType) => {
-        onChangeDataUserForRegistration({ name: data.name })
-        navigation.navigate(Route.Email, {flow: 'Register'})
-    }
+        onChangeDataUserForRegistration({ name: data.name });
+        navigation.navigate(Route.Email, { flow: "Register" });
+    };
 
     return (
-        <>
-            <Header/>
+        <Page>
+            <Header />
             <ScrollView contentContainerStyle={styles.container} bounces>
                 <View style={styles.containerBody}>
-                    <Title/>
+                    <Title />
                     <Controller
                         control={control}
                         name="name"
-                        render={({ field: { onChange }}) => (
-                            <FormInput 
+                        render={({ field: { onChange } }) => (
+                            <FormInput
                                 title="Nome"
                                 placeholder="Digite seu nome"
                                 keyboardType="default"
-                                onChangeText={(text) => {
-                                        onChange(text);
-                                        if (errors.name) {
-                                            clearErrors("name");
-                                        }
+                                onChangeText={text => {
+                                    onChange(text);
+                                    if (errors.name) {
+                                        clearErrors("name");
                                     }
-                                }
+                                }}
                                 errorMessage={errors.name?.message}
                             />
                         )}
                     />
                 </View>
                 <View style={styles.containerNext}>
-                    <ProgressBar total={3} actual={1}/>
-                    <Button label="Continuar" onPress={handleSubmit(handlerNavigation)}/>
+                    <ProgressBar total={3} actual={1} />
+                    <Button
+                        label="Continuar"
+                        onPress={handleSubmit(handlerNavigation)}
+                    />
                 </View>
             </ScrollView>
-        </>
-    )
-}
+        </Page>
+    );
+};
 
 export default Name;
