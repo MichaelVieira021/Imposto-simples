@@ -21,6 +21,7 @@ export type AppStackParamAuthList = {
 
 export type AppStackParamList = {
     [Route.Home]: undefined;
+    [Route.INSS]: undefined;
 };
 
 // Tipo genérico para as propriedades de navegação de cada tela (usando a enum Route)

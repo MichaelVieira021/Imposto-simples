@@ -8,6 +8,7 @@ enum Route {
     ConfirmSendCode = "ConfirmSendCode",
     CodeVerify = "CodeVerify",
     Home = "Home",
+    INSS = "INSS",
 }
 
 export default Route;
