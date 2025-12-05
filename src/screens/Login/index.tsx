@@ -71,7 +71,7 @@ const Login = () => {
     const handlerLogin = async (data: inputType) => {
         try {
             setIsLoading(true);
-            await handlerSignIn(data.email, data.password);
+            await handlerSignIn(data.email, data.password, isActivedCheckBox);
         } catch (error: any) {
             const errorMessage = error.message.includes("invalid-credential")
                 ? "E-mail ou senha incorreto"
