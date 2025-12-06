@@ -30,6 +30,10 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius: 30,
         borderBottomRightRadius: 30,
     },
+    backButton: {
+        marginBottom: Spaces[15],
+        alignSelf: "flex-start",
+    },
     title: {
         ...typescale.font.bold24,
         color: Colors.white,

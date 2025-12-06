@@ -1,4 +1,12 @@
-import { ScrollView, Text, TextInput, View } from "react-native";
+import {
+    ScrollView,
+    Text,
+    TextInput,
+    View,
+    TouchableOpacity,
+} from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { ArrowLeft } from "lucide-react-native";
 import styles from "./styles";
 import { useState, useCallback, useEffect } from "react";
 import AliquotaBar from "./components/AliquotaBar";
@@ -10,8 +18,11 @@ import {
 import { FaixaINSS, getFaixasINSS } from "../../services/inssService";
 import LoadingIcon from "../../components/LoadingIcon";
 import { LoadingColor, LoadingSize } from "../../components/LoadingIcon/enum";
+import Page from "../../components/Page";
+import Colors from "../../styles/colors";
 
-const Inss = () => {
+const INSS = () => {
+    const navigation = useNavigation();
     const [faixas, setFaixas] = useState<FaixaINSS[]>([]);
     const [tetoINSS, setTetoINSS] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
@@ -75,7 +86,10 @@ const Inss = () => {
     }, []);
 
     return (
-        <View style={styles.screenContainer}>
+        <Page
+            backgroundColor={Colors.green}
+            statusBarStyle="light-content"
+            edges={["top"]}>
             {isLoading ? (
                 <View style={styles.loadingContainer}>
                     <LoadingIcon
@@ -84,55 +98,81 @@ const Inss = () => {
                     />
                 </View>
             ) : (
-                <ScrollView
-                    contentContainerStyle={styles.container}
-                    bounces={false}
-                    keyboardShouldPersistTaps="handled">
-                    <View style={styles.header}>
-                        <Text style={styles.title}>Calculadora de INSS</Text>
-                        <Text style={styles.subtitle}>
-                            Calcule sua contribuição previdenciária com base no
-                            salário bruto
-                        </Text>
+                <View style={styles.screenContainer}>
+                    <ScrollView
+                        contentContainerStyle={styles.container}
+                        bounces={false}
+                        keyboardShouldPersistTaps="handled">
+                        <View style={styles.header}>
+                            <TouchableOpacity
+                                style={styles.backButton}
+                                onPress={() => navigation.goBack()}
+                                hitSlop={{
+                                    top: 10,
+                                    bottom: 10,
+                                    left: 10,
+                                    right: 10,
+                                }}>
+                                <ArrowLeft size={24} color={Colors.white} />
+                            </TouchableOpacity>
 
-                        <View style={styles.inputContainer}>
-                            <Text style={styles.inputLabel}>Salário bruto</Text>
-                            <View style={styles.inputWrapper}>
-                                <Text style={styles.currencyPrefix}>R$</Text>
-                                <TextInput
-                                    style={styles.input}
-                                    keyboardType="numeric"
-                                    value={salarioBruto}
-                                    onChangeText={handleSalarioChange}
-                                />
-                            </View>
-                        </View>
-                    </View>
-
-                    <View style={styles.content}>
-                        <AliquotaBar
-                            salarioBruto={parseCurrencyToNumber(salarioBruto)}
-                            faixas={faixas}
-                            teto={tetoINSS}
-                        />
-
-                        <View style={styles.resultContainer}>
-                            <Text style={styles.resultTitle}>Resultado</Text>
-                            <Text style={styles.resultDescription}>
-                                A contribuição ao INSS será de:
+                            <Text style={styles.title}>
+                                Calculadora de INSS
                             </Text>
-                            <View style={styles.resultValueContainer}>
-                                <Text style={styles.resultCurrency}>R$</Text>
-                                <Text style={styles.resultValue}>
-                                    {formatCurrencyDisplay(contribuicao)}
+                            <Text style={styles.subtitle}>
+                                Calcule sua contribuição previdenciária com base
+                                no salário bruto
+                            </Text>
+
+                            <View style={styles.inputContainer}>
+                                <Text style={styles.inputLabel}>
+                                    Salário bruto
                                 </Text>
+                                <View style={styles.inputWrapper}>
+                                    <Text style={styles.currencyPrefix}>
+                                        R$
+                                    </Text>
+                                    <TextInput
+                                        style={styles.input}
+                                        keyboardType="numeric"
+                                        value={salarioBruto}
+                                        onChangeText={handleSalarioChange}
+                                    />
+                                </View>
                             </View>
                         </View>
-                    </View>
-                </ScrollView>
+
+                        <View style={styles.content}>
+                            <AliquotaBar
+                                salarioBruto={parseCurrencyToNumber(
+                                    salarioBruto,
+                                )}
+                                faixas={faixas}
+                                teto={tetoINSS}
+                            />
+
+                            <View style={styles.resultContainer}>
+                                <Text style={styles.resultTitle}>
+                                    Resultado
+                                </Text>
+                                <Text style={styles.resultDescription}>
+                                    A contribuição ao INSS será de:
+                                </Text>
+                                <View style={styles.resultValueContainer}>
+                                    <Text style={styles.resultCurrency}>
+                                        R$
+                                    </Text>
+                                    <Text style={styles.resultValue}>
+                                        {formatCurrencyDisplay(contribuicao)}
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                    </ScrollView>
+                </View>
             )}
-        </View>
+        </Page>
     );
 };
 
-export default Inss;
+export default INSS;
